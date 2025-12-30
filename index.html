@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- Meta -->
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Photobooth</title>
+      <!-- Google Font: Fredoka -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link
+         href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+         rel="stylesheet"
+         >
+      <!-- Main Styles -->
+      <link rel="stylesheet" href="style.css" />
+
+   </head>
+   <body>
+      <section id="start-screen" class="screen active">
+         <!-- Background -->
+         <img 
+            src="assets/backgrounds/bg-1.png" 
+            alt="Background" 
+            class="background-image"
+            />
+         <!-- Content -->
+         <div class="start-content">
+            <h1>Welcome</h1>
+            <p>Tap the button to start</p>
+            <button id="start-btn" class="btn">
+            Start Now
+            </button>
+         </div>
+      </section>
+      <section id="camera-screen" class="screen">
+         <!-- Background (reuse or change later) -->
+         <img 
+            src="assets/backgrounds/bg-2.png" 
+            alt="Background" 
+            class="background-image"
+            />
+         <!-- Main Camera Area -->
+         <div class="camera-container">
+            <!-- Caption above camera -->
+             <!-- <h1>Snap Time!</h1> -->
+            <p class="camera-caption">
+               You’ll get 3 photos, 10 seconds apart
+            </p>
+            <!-- Camera Frame -->
+            <div class="camera-frame">
+               <!-- Live camera feed -->
+               <video 
+                  id="camera-feed" 
+                  autoplay 
+                  playsinline
+                  ></video>
+               <!-- Countdown Overlay (hidden by default) -->
+               <div id="countdown-overlay" class="countdown hidden">
+                  <span id="countdown-number">10</span>
+               </div>
+
+               <div id="capture-flash" class="capture-flash hidden"></div>
+            </div>
+            <!-- Start Session Button -->
+            <button id="start-session-btn" class="btn">
+            Start Photo Session
+            </button>
+         </div>
+         <!-- Presets / Filters -->
+         <div class="presets-container">
+            <button class="preset-btn active" data-preset="normal">
+            Normal
+            </button>
+            <button class="preset-btn" data-preset="warm">
+            Warm
+            </button>
+            <button class="preset-btn" data-preset="bw">
+            B&W
+            </button>
+            <button class="preset-btn" data-preset="vintage">
+            Vintage
+            </button>
+            <button class="preset-btn" data-preset="soft">
+            Soft
+            </button>
+         </div>
+      </section>
+      <section id="result-screen" class="screen">
+  <img src="assets/backgrounds/bg-3.png" class="background-image" />
+
+  <div class="result-left">
+    <div class="photo-strip" id="photo-strip">
+      <div class="photo-slot"></div>
+      <div class="photo-slot"></div>
+      <div class="photo-slot"></div>
+    </div>
+  </div>
+
+  <div class="result-right">
+    <div class="result-heading">
+      <span class="result-title">Ta-da! Here's your</span>
+      <h1 class="result-main">Cute Snaps</h1>
+    </div>
+
+    <div class="result-actions">
+      <button id="download-btn">Print this</button>
+      <button id="retake-btn">Take another pic</button>
+    </div>
+  </div>
+</section>
+
+<audio id="sound-click" src="assets/sounds/click.wav" preload="auto"></audio>
+<audio id="sound-shutter" src="assets/sounds/shutter.wav" preload="auto"></audio>
+<audio id="sound-tick" src="assets/sounds/tick.wav" preload="auto"></audio>
+<audio id="sound-start" src="assets/sounds/start.wav" preload="auto"></audio>
+<audio id="sound-success" src="assets/sounds/success.mp3" preload="auto"></audio>
+      
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>      
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+      <!-- Main Script -->
+      <script src="script.js" defer></script>
+   </body>
+</html>
